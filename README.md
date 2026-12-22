@@ -1,9 +1,9 @@
-# yrd音乐站 · yrd Music
+# Muz 音乐站 · Muz Music
 
-基于 [CharlesPikachu/musicsquare](https://github.com/CharlesPikachu/musicsquare) 重构的 **yrd音乐站**：保留原站的全部功能与第三方音频接口，重新组织为 `HTML + CSS + 原生 JS` 的静态站点，并针对手机、平板和横屏做了完整的响应式适配。既可本地运行，也已部署到 GitHub Pages。
+基于 [CharlesPikachu/musicsquare](https://github.com/CharlesPikachu/musicsquare) 重构的 **Muz 音乐站**：保留原站的全部功能与第三方音频接口，重新组织为 `HTML + CSS + 原生 JS` 的静态站点，并针对手机、平板和横屏做了完整的响应式适配。既可本地运行，也已部署到 GitHub Pages。
 
-- **在线访问：<https://dejavudejavu.github.io/yrd-music/>**
-- **仓库地址：<https://github.com/dejavudejavu/yrd-music>**
+- **在线访问：<https://846961548.github.io/yrd-music/>**
+- **仓库地址：<https://github.com/846961548/yrd-music>**
 - 零构建、零依赖：克隆后直接启动即可
 - 桌面 / 平板 / 手机自适应，触屏操作可用
 - 四个音乐源：网易云、QQ 音乐、酷我、JOOX
@@ -16,6 +16,8 @@
 ![移动端预览](docs/preview-mobile.jpg)
 
 ![平板端预览](docs/preview-tablet.jpg)
+
+> 以上为旧版界面截图，待更新。
 
 ---
 
@@ -113,7 +115,7 @@ npm run start:lan
 ## 项目结构
 
 ```
-musicweb/
+yrd-music/
 ├── index.html                # 页面结构
 ├── assets/
 │   ├── css/style.css         # 全部样式（含桌面/平板/手机断点）
@@ -121,9 +123,8 @@ musicweb/
 │   │   ├── i18n.js           # 中英文文案
 │   │   ├── api.js            # 四个平台的搜索 / 详情 / 歌词解析
 │   │   └── app.js            # 状态、播放器、歌词、收藏、歌单、快捷键、粒子
-│   ├── img/pikachu.gif       # 皮卡丘动图
 │   └── fonts/                # 本地字体 Baloo 2 / Nunito 与 OFL 许可证
-├── docs/                     # README 预览图
+├── docs/                     # README 预览图（旧版界面截图，待更新）
 ├── server.js                 # 零依赖静态服务器（端口 / 局域网）
 ├── start.bat                 # Windows 一键启动
 ├── package.json
@@ -155,11 +156,11 @@ musicweb/
 | `pikachu-music-lang` | 语言偏好（`zh` / `en`） |
 | `pikachu-music-library-v1` | 收藏与自建歌单（版本化 JSON） |
 
-键名与原站一致。注意浏览器是按「协议 + 域名 + 端口」隔离 `localStorage` 的，从原站（`charlespikachu.github.io`）换到本地（`127.0.0.1:5173`）不会自动共享数据；请用「导出歌单」下载 JSON，再在本地「导入歌单」完成迁移。清除浏览器站点数据会同时清空这些内容。
+键名与原站一致（为兼容已有数据未重命名）。注意浏览器是按「协议 + 域名 + 端口」隔离 `localStorage` 的，从原站换到本地（`127.0.0.1:5173`）不会自动共享数据；请用「导出歌单」下载 JSON，再在本地「导入歌单」完成迁移。清除浏览器站点数据会同时清空这些内容。
 
 **手机端可以正常保存**，机制与桌面完全相同；数据属于手机浏览器，不会回传电脑，也不会在手机与电脑之间自动同步。需要注意：
 
-- 手机访问的地址就是数据所属的 origin。用 `http://192.168.1.23:5173` 保存的数据，在 `http://127.0.0.1:5173` 或路由器重新分配 IP 后都看不到；建议给电脑设置固定局域网 IP，或直接使用固定的 Pages 地址 `https://dejavudejavu.github.io/yrd-music/`。
+- 手机访问的地址就是数据所属的 origin。用 `http://192.168.1.23:5173` 保存的数据，在 `http://127.0.0.1:5173` 或路由器重新分配 IP 后都看不到；建议给电脑设置固定局域网 IP，或直接使用固定的 Pages 地址 `https://846961548.github.io/yrd-music/`。
 - 无痕/隐私模式关闭窗口后清空；手动清除网站数据、系统清理存储也会丢失。
 - iOS Safari 对长期未访问站点的脚本存储可能执行回收（版本策略不同），重要歌单建议定期「导出歌单」备份到「文件」或网盘。
 - 换手机、换浏览器或换端口后，用「导出 / 导入」迁移；同时开多个标签页修改时以最后一次写入为准。
@@ -179,7 +180,7 @@ musicweb/
 
 当前仓库已经按以下方式部署：
 
-- 仓库：`dejavudejavu/yrd-music`，分支 `main`
+- 仓库：`846961548/yrd-music`，分支 `main`
 - Pages 来源：`main` 分支根目录（`/`）
 - 根目录的 `.nojekyll` 让 GitHub Pages 直接按静态文件发布，不经过 Jekyll
 - 站点为纯静态资源，所有路径均为相对路径，因此可以运行在 `/yrd-music/` 子路径下
