@@ -2,12 +2,12 @@
 <html lang="zh">
 <head>
   <meta charset="UTF-8" />
-  <title>yrd音乐站 - yrd Music</title>
-  <meta name="description" content="yrd音乐站：支持网易云、QQ、酷我、JOOX 的在线音乐搜索、播放与歌词高亮。" />
+  <title>Muz 音乐站 - Muz Music</title>
+  <meta name="description" content="Muz 音乐站：支持网易云、QQ、酷我、JOOX 的在线音乐搜索、播放与歌词高亮。" />
   <meta name="referrer" content="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#02030a" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23f5c84c'/%3E%3Cpath d='M18 22l18 8-14 12z' fill='%23231b08'/%3E%3Cpath d='M82 22l-18 8 14 12z' fill='%23231b08'/%3E%3Ccircle cx='50' cy='58' r='6' fill='%23231b08'/%3E%3C/svg%3E" />
+  <link rel="icon" href="https://avatars.githubusercontent.com/u/56320733?v=4&s=144" />
   <!-- 本地自托管圆润字体（离线可用，无需访问 Google Fonts） -->
   <link rel="stylesheet" href="assets/css/style.css?v=20261020c" />
 </head>
@@ -18,10 +18,10 @@
     <header class="ripple-target">
       <div class="logo-area">
         <div class="pikachu-box ripple-target">
-          <img src="assets/img/pikachu.gif" alt="Pikachu" class="pikachu-img" width="72" height="72" />
+          <img src="https://avatars.githubusercontent.com/u/56320733?v=4&s=144" alt="Muz" class="pikachu-img" width="72" height="72" referrerpolicy="no-referrer" />
         </div>
         <div class="title-text">
-          <h1 data-i18n="appTitle">yrd音乐站</h1>
+          <h1 data-i18n="appTitle">Muz 音乐站</h1>
           <p data-i18n="authorLabel"></p>
         </div>
       </div>
@@ -258,7 +258,7 @@
         <button type="button" id="shortcut-close" class="modal-close-btn" aria-label="关闭" data-i18n-aria="ariaClose">×</button>
       </div>
       <p class="modal-desc" data-i18n="shortcutPanelDesc">
-        使用键盘可以更加方便地控制 yrd音乐站：
+        使用键盘可以更加方便地控制 Muz 音乐站：
       </p>
       <div class="shortcut-grid">
         <div class="shortcut-card">
@@ -311,5 +311,21 @@
   <script src="assets/js/i18n.js?v=20261020c"></script>
   <script src="assets/js/api.js?v=20261020c"></script>
   <script src="assets/js/app.js?v=20261020c"></script>
+  <script>
+    /* 站点品牌补丁：app.js 中把标签页标题固定拼接了旧后缀，这里统一替换为 Muz Music */
+    (function () {
+      var fix = function () {
+        if (document.title.indexOf('yrd Music') !== -1) {
+          document.title = document.title.replace(/yrd Music/g, 'Muz Music');
+        }
+      };
+      fix();
+      var titleEl = document.querySelector('title');
+      if (titleEl && window.MutationObserver) {
+        new MutationObserver(fix).observe(titleEl, { childList: true, characterData: true, subtree: true });
+      }
+      document.addEventListener('DOMContentLoaded', fix);
+    })();
+  </script>
 </body>
 </html>
