@@ -1,17 +1,17 @@
 /*
  * 国际化文案（中文 / English）
- * 与原站保持一致，并补充了输入框占位符与无障碍标签。
+ * 站点：Muz 音乐站
  */
 (function () {
   'use strict';
 
   const translations = {
     zh: {
-      appTitle: 'yrd音乐站',
-      authorLabel: '',
+      appTitle: 'Muz 音乐站',
+      authorLabel: 'Muz',
       shortcutHint: '快捷键：Space 播放/暂停 · ←/→ 跳转 · ↑/↓ 音量 · N/P 切歌 · F 收藏 · L 切换歌词效果',
       shortcutPanelTitle: '快捷键说明',
-      shortcutPanelDesc: '使用键盘可以更加方便地控制 yrd音乐站：',
+      shortcutPanelDesc: '使用键盘可以更加方便地控制 Muz 音乐站：',
       shortcutPlayPause: '播放 / 暂停',
       shortcutSeek: '快退 / 快进 5 秒',
       shortcutVolume: '音量加 / 减',
@@ -105,11 +105,11 @@
       ariaClose: '关闭'
     },
     en: {
-      appTitle: 'yrd Music Station',
-      authorLabel: '',
+      appTitle: 'Muz Music Station',
+      authorLabel: 'Muz',
       shortcutHint: 'Shortcuts: Space Play/Pause · ←/→ Seek · ↑/↓ Volume · N/P Track · F Fav · L Lyrics FX',
       shortcutPanelTitle: 'Keyboard Shortcuts',
-      shortcutPanelDesc: 'Control yrd Music Station more easily with your keyboard:',
+      shortcutPanelDesc: 'Control Muz Music Station more easily with your keyboard:',
       shortcutPlayPause: 'Play / Pause',
       shortcutSeek: 'Seek backward / forward 5s',
       shortcutVolume: 'Volume up / down',
@@ -209,7 +209,7 @@
     languages: ['zh', 'en'],
     get: function (lang, key) {
       const pack = translations[lang] || translations.zh;
-      // 允许显式空字符串（例如作者行留空），不要回退成键名
+      // 允许显式空字符串，不要回退成键名
       if (pack && Object.prototype.hasOwnProperty.call(pack, key)) return pack[key];
       if (Object.prototype.hasOwnProperty.call(translations.zh, key)) return translations.zh[key];
       return key;
