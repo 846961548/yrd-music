@@ -1,5 +1,5 @@
 #!/bin/sh
-# yrd音乐站 · macOS / Linux 启动脚本
+# Muz 音乐站 · macOS / Linux 启动脚本
 set -e
 cd "$(dirname "$0")"
 

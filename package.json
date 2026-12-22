@@ -1,12 +1,12 @@
 {
-  "name": "pikachu-music-square",
+  "name": "muz-music",
   "version": "1.0.0",
   "private": true,
-  "description": "yrd音乐站：网易云 / QQ / 酷我 / JOOX 四源音乐搜索、播放与歌词高亮（本地可运行版）",
-  "homepage": "https://dejavudejavu.github.io/yrd-music/",
+  "description": "Muz 音乐站：网易云 / QQ / 酷我 / JOOX 四源音乐搜索、播放与歌词高亮（本地可运行版）",
+  "homepage": "https://846961548.github.io/yrd-music/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/dejavudejavu/yrd-music.git"
+    "url": "https://github.com/846961548/yrd-music.git"
   },
   "main": "server.js",
   "scripts": {
